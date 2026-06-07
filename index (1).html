@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AI-эксперт для бизнеса в Испании. AI funnels, traffic, business packaging. Experto en IA para negocios.">
+<meta name="keywords" content="AI эксперт Испания, ИИ бизнес, воронки продаж, SEO, experto IA España, AI expert Spain">
+<meta property="og:title" content="AIFlow — AI-системы для роста бизнеса">
+<meta property="og:description" content="Воронки, трафик и упаковка бизнеса на базе AI">
+<meta property="og:type" content="website">
+<title>AIFlow — AI-системы для роста бизнеса</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #111118;
+    --bg3: #16161f;
+    --accent: #6c63ff;
+    --accent2: #a78bfa;
+    --accent3: #38bdf8;
+    --text: #f0f0f8;
+    --text2: #9494b0;
+    --text3: #5a5a78;
+    --border: rgba(108,99,255,0.15);
+    --border2: rgba(255,255,255,0.06);
+    --card: rgba(255,255,255,0.03);
+    --glow: rgba(108,99,255,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* LANGUAGE SWITCHER */
+  .lang-bar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 40px;
+    background: rgba(10,10,15,0.8);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border2);
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    color: var(--text);
+    letter-spacing: -0.5px;
+    text-decoration: none;
+  }
+
+  .logo span { color: var(--accent); }
+
+  .lang-btns {
+    display: flex;
+    gap: 4px;
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-radius: 100px;
+    padding: 4px;
+  }
+
+  .lang-btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 5px 14px;
+    border-radius: 100px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: transparent;
+    color: var(--text2);
+  }
+
+  .lang-btn.active {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 24px 80px;
+    position: relative;
+  }
+
+  .hero-glow {
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 400px;
+    background: radial-gradient(ellipse at center, rgba(108,99,255,0.15) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    border: 1px solid rgba(167,139,250,0.2);
+    border-radius: 100px;
+    padding: 6px 16px;
+    margin-bottom: 32px;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent2);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.7); }
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(38px, 6vw, 76px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    max-width: 900px;
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  .hero h1 .hl {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent3) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: clamp(16px, 2vw, 20px);
+    color: var(--text2);
+    max-width: 560px;
+    margin-bottom: 48px;
+    font-weight: 300;
+    line-height: 1.7;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .btn-primary {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 15px;
+    padding: 14px 32px;
+    border-radius: 100px;
+    border: none;
+    cursor: pointer;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-primary:hover { background: #7c74ff; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(108,99,255,0.35); }
+
+  .btn-secondary {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 15px;
+    padding: 13px 32px;
+    border-radius: 100px;
+    border: 1px solid var(--border2);
+    cursor: pointer;
+    background: transparent;
+    color: var(--text2);
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-secondary:hover { border-color: var(--accent); color: var(--text); }
+
+  /* STATS BAR */
+  .stats-bar {
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    padding: 40px 24px;
+    border-top: 1px solid var(--border2);
+    border-bottom: 1px solid var(--border2);
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -1px;
+    line-height: 1;
+  }
+  .stat-num span { color: var(--accent); }
+  .stat-label { font-size: 13px; color: var(--text3); margin-top: 4px; }
+
+  /* SECTION */
+  .section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 100px 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-tag {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 700;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    font-size: 17px;
+    color: var(--text2);
+    font-weight: 300;
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 64px;
+  }
+
+  /* SERVICES GRID */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2px;
+    background: var(--border2);
+    border: 1px solid var(--border2);
+    border-radius: 24px;
+    overflow: hidden;
+  }
+
+  .service-card {
+    background: var(--bg2);
+    padding: 40px 36px;
+    transition: background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent3));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-card:hover { background: var(--bg3); }
+
+  .service-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--border);
+    line-height: 1;
+    margin-bottom: 20px;
+    transition: color 0.2s;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent3) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    opacity: 0.3;
+  }
+
+  .service-card:hover .service-num { opacity: 0.7; }
+
+  .service-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 12px;
+    letter-spacing: -0.3px;
+  }
+
+  .service-desc {
+    font-size: 15px;
+    color: var(--text2);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .service-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 20px;
+  }
+
+  .tag {
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    color: var(--accent2);
+    font-weight: 500;
+  }
+
+  /* RESULTS SECTION */
+  .results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+    margin-top: 48px;
+  }
+
+  .result-card {
+    background: var(--card);
+    border: 1px solid var(--border2);
+    border-radius: 16px;
+    padding: 28px 24px;
+    text-align: center;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .result-card:hover { border-color: var(--border); transform: translateY(-4px); }
+
+  .result-icon { font-size: 32px; margin-bottom: 12px; }
+
+  .result-val {
+    font-family: 'Syne', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent3) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -1px;
+  }
+
+  .result-label {
+    font-size: 13px;
+    color: var(--text2);
+    margin-top: 6px;
+    font-weight: 300;
+  }
+
+  /* HOW IT WORKS */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+    margin-top: 48px;
+    counter-reset: steps;
+  }
+
+  .step {
+    position: relative;
+    padding: 32px 28px;
+    background: var(--card);
+    border: 1px solid var(--border2);
+    border-radius: 16px;
+  }
+
+  .step-arrow {
+    position: absolute;
+    right: -13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text3);
+    font-size: 20px;
+    z-index: 2;
+  }
+
+  .step:last-child .step-arrow { display: none; }
+
+  .step-n {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    margin-bottom: 12px;
+  }
+
+  .step-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .step-desc {
+    font-size: 14px;
+    color: var(--text2);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* CTA SECTION */
+  .cta-section {
+    margin: 0 24px 100px;
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+    background: linear-gradient(135deg, rgba(108,99,255,0.12) 0%, rgba(56,189,248,0.08) 100%);
+    border: 1px solid rgba(108,99,255,0.2);
+    border-radius: 32px;
+    padding: 80px 60px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: -100px; left: 50%;
+    transform: translateX(-50%);
+    width: 400px; height: 300px;
+    background: radial-gradient(ellipse, rgba(108,99,255,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-section h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .cta-section p {
+    font-size: 17px;
+    color: var(--text2);
+    margin-bottom: 40px;
+    font-weight: 300;
+    position: relative;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border2);
+    padding: 32px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: gap;
+    position: relative;
+    z-index: 1;
+  }
+
+  footer p { font-size: 13px; color: var(--text3); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: none; }
+
+  /* MOBILE */
+  @media (max-width: 640px) {
+    .lang-bar { padding: 14px 20px; }
+    .stats-bar { gap: 32px; }
+    .cta-section { padding: 48px 28px; }
+    .step-arrow { display: none; }
+    footer { flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="lang-bar">
+  <a href="#" class="logo">AI<span>Flow</span></a>
+  <div class="lang-btns">
+    <button class="lang-btn active" onclick="setLang('ru')">RU</button>
+    <button class="lang-btn" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('es')">ES</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-tag" data-ru="AI-эксперт · Испания" data-en="AI Expert · Spain" data-es="Experto en IA · España">AI-эксперт · Испания</div>
+  <h1 data-ru="Ваш бизнес растёт,<br>пока <span class='hl'>AI работает</span>" data-en="Your business grows<br>while <span class='hl'>AI works</span>" data-es="Tu negocio crece<br>mientras <span class='hl'>la IA trabaja</span>">Ваш бизнес растёт,<br>пока <span class="hl">AI работает</span></h1>
+  <p class="hero-sub" data-ru="Строю AI-системы для русскоязычных экспертов и бизнесов в Испании: воронки, трафик, упаковка — всё под ключ." data-en="I build AI systems for experts and businesses in Spain: funnels, traffic, and full business packaging." data-es="Construyo sistemas de IA para expertos y negocios de habla rusa en España: embudos, tráfico y packaging completo.">Строю AI-системы для русскоязычных экспертов и бизнесов в Испании: воронки, трафик, упаковка — всё под ключ.</p>
+  <div class="hero-ctas">
+    <a href="#contact" class="btn-primary">
+      <span data-ru="Обсудить проект" data-en="Discuss project" data-es="Hablar del proyecto">Обсудить проект</span>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <a href="#services" class="btn-secondary">
+      <span data-ru="Что я делаю" data-en="What I do" data-es="Qué hago">Что я делаю</span>
+    </a>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat">
+    <div class="stat-num">3<span>+</span></div>
+    <div class="stat-label" data-ru="года в AI и digital" data-en="years in AI & digital" data-es="años en IA y digital">года в AI и digital</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">40<span>+</span></div>
+    <div class="stat-label" data-ru="запущенных проектов" data-en="projects launched" data-es="proyectos lanzados">запущенных проектов</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">3</div>
+    <div class="stat-label" data-ru="языка · RU · EN · ES" data-en="languages · RU · EN · ES" data-es="idiomas · RU · EN · ES">языка · RU · EN · ES</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">∞</div>
+    <div class="stat-label" data-ru="возможностей с AI" data-en="possibilities with AI" data-es="posibilidades con IA">возможностей с AI</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="section-tag" data-ru="Услуги" data-en="Services" data-es="Servicios">Услуги</div>
+  <h2 class="section-title" data-ru="Три системы,<br>которые меняют результат" data-en="Three systems<br>that change results" data-es="Tres sistemas<br>que cambian resultados">Три системы,<br>которые меняют результат</h2>
+  <p class="section-sub" data-ru="Не разовые задачи — а работающие машины. Запускаю раз, они работают постоянно." data-en="Not one-time tasks — working machines. Set up once, running continuously." data-es="No tareas únicas — máquinas que funcionan. Se configuran una vez, trabajan siempre.">Не разовые задачи — а работающие машины. Запускаю раз, они работают постоянно.</p>
+
+  <div class="services-grid fade-in">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-title" data-ru="AI-воронка продаж" data-en="AI Sales Funnel" data-es="Embudo de ventas con IA">AI-воронка продаж</div>
+      <div class="service-desc" data-ru="Система на базе AI, которая привлекает, прогревает и конвертирует потенциальных клиентов. От первого касания до оплаты — без вашего участия." data-en="An AI-based system that attracts, warms, and converts potential clients. From first touch to payment — hands-free." data-es="Un sistema basado en IA que atrae, calienta y convierte clientes potenciales. Del primer contacto al pago, sin intervención.">Система на базе AI, которая привлекает, прогревает и конвертирует потенциальных клиентов. От первого касания до оплаты — без вашего участия.</div>
+      <div class="service-tags">
+        <span class="tag">AI автоматизация</span>
+        <span class="tag">CRM</span>
+        <span class="tag">Email/чат-бот</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-title" data-ru="Сайт с AI-трафиком" data-en="Site with AI Traffic" data-es="Web con tráfico IA">Сайт с AI-трафиком</div>
+      <div class="service-desc" data-ru="Сайт, который сам генерирует SEO-контент под ваши ключевые запросы и привлекает органических посетителей 24/7." data-en="A website that auto-generates SEO content for your keywords and attracts organic visitors 24/7." data-es="Una web que genera contenido SEO para tus palabras clave y atrae visitantes orgánicos 24/7.">Сайт, который сам генерирует SEO-контент под ваши ключевые запросы и привлекает органических посетителей 24/7.</div>
+      <div class="service-tags">
+        <span class="tag">SEO</span>
+        <span class="tag">AI-контент</span>
+        <span class="tag">Трафик</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-title" data-ru="Упаковка + AI-внедрение" data-en="Packaging + AI Integration" data-es="Packaging + integración IA">Упаковка + AI-внедрение</div>
+      <div class="service-desc" data-ru="Позиционирование бизнеса, оффер, сайт и внедрение AI в ключевые процессы: поддержка, продажи, контент." data-en="Business positioning, offer, site and AI integration into key processes: support, sales, content." data-es="Posicionamiento, oferta, web e integración de IA en procesos clave: soporte, ventas, contenido.">Позиционирование бизнеса, оффер, сайт и внедрение AI в ключевые процессы: поддержка, продажи, контент.</div>
+      <div class="service-tags">
+        <span class="tag">Брендинг</span>
+        <span class="tag">Автоматизация</span>
+        <span class="tag">Масштаб</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="section" style="padding-top:0">
+  <div class="section-tag" data-ru="Результат" data-en="Results" data-es="Resultados">Результат</div>
+  <h2 class="section-title" data-ru="Что это даёт" data-en="What you get" data-es="Qué obtienes">Что это даёт</h2>
+  <div class="results-grid fade-in">
+    <div class="result-card">
+      <div class="result-icon">📈</div>
+      <div class="result-val" data-ru="↑ Трафик" data-en="↑ Traffic" data-es="↑ Tráfico">↑ Трафик</div>
+      <div class="result-label" data-ru="Больше целевых посетителей каждый месяц" data-en="More targeted visitors every month" data-es="Más visitantes relevantes cada mes">Больше целевых посетителей каждый месяц</div>
+    </div>
+    <div class="result-card">
+      <div class="result-icon">💰</div>
+      <div class="result-val" data-ru="↑ Продажи" data-en="↑ Sales" data-es="↑ Ventas">↑ Продажи</div>
+      <div class="result-label" data-ru="Воронка работает пока вы занимаетесь своим делом" data-en="Funnel works while you do your thing" data-es="El embudo trabaja mientras haces lo tuyo">Воронка работает пока вы занимаетесь своим делом</div>
+    </div>
+    <div class="result-card">
+      <div class="result-icon">🚀</div>
+      <div class="result-val" data-ru="↑ Прибыль" data-en="↑ Profit" data-es="↑ Beneficio">↑ Прибыль</div>
+      <div class="result-label" data-ru="Системы масштабируются вместе с бизнесом" data-en="Systems scale with your business" data-es="Los sistemas escalan con tu negocio">Системы масштабируются вместе с бизнесом</div>
+    </div>
+    <div class="result-card">
+      <div class="result-icon">⚡</div>
+      <div class="result-val" data-ru="↓ Время" data-en="↓ Time" data-es="↓ Tiempo">↓ Время</div>
+      <div class="result-label" data-ru="Рутина автоматизирована — вы фокусируетесь на главном" data-en="Routine is automated — you focus on what matters" data-es="La rutina se automatiza — te concentras en lo importante">Рутина автоматизирована — вы фокусируетесь на главном</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" style="padding-top:0">
+  <div class="section-tag" data-ru="Как работаем" data-en="How it works" data-es="Cómo funciona">Как работаем</div>
+  <h2 class="section-title" data-ru="От идеи до запуска" data-en="From idea to launch" data-es="De la idea al lanzamiento">От идеи до запуска</h2>
+  <div class="steps fade-in">
+    <div class="step">
+      <div class="step-arrow">→</div>
+      <div class="step-n">01</div>
+      <div class="step-title" data-ru="Разбор" data-en="Discovery" data-es="Análisis">Разбор</div>
+      <div class="step-desc" data-ru="Изучаю ваш бизнес, аудиторию и цели. Определяем, где AI даст максимальный эффект." data-en="I study your business, audience and goals. We identify where AI will have maximum impact." data-es="Analizo tu negocio, audiencia y objetivos. Identificamos dónde la IA tendrá más impacto.">Изучаю ваш бизнес, аудиторию и цели. Определяем, где AI даст максимальный эффект.</div>
+    </div>
+    <div class="step">
+      <div class="step-arrow">→</div>
+      <div class="step-n">02</div>
+      <div class="step-title" data-ru="Стратегия" data-en="Strategy" data-es="Estrategia">Стратегия</div>
+      <div class="step-desc" data-ru="Проектирую систему: воронка, трафик, автоматизация. Показываю план до старта работ." data-en="I design the system: funnel, traffic, automation. I show the plan before work begins." data-es="Diseño el sistema: embudo, tráfico, automatización. Muestro el plan antes de empezar.">Проектирую систему: воронка, трафик, автоматизация. Показываю план до старта работ.</div>
+    </div>
+    <div class="step">
+      <div class="step-arrow">→</div>
+      <div class="step-n">03</div>
+      <div class="step-title" data-ru="Запуск" data-en="Launch" data-es="Lanzamiento">Запуск</div>
+      <div class="step-desc" data-ru="Строю и запускаю за 2–4 недели. Первые результаты видны сразу." data-en="I build and launch in 2–4 weeks. First results are visible immediately." data-es="Construyo y lanzo en 2–4 semanas. Los primeros resultados son visibles de inmediato.">Строю и запускаю за 2–4 недели. Первые результаты видны сразу.</div>
+    </div>
+    <div class="step">
+      <div class="step-n">04</div>
+      <div class="step-title" data-ru="Рост" data-en="Growth" data-es="Crecimiento">Рост</div>
+      <div class="step-desc" data-ru="Система работает и собирает данные. Оптимизируем вместе по результатам." data-en="The system runs and collects data. We optimize together based on results." data-es="El sistema funciona y recopila datos. Optimizamos juntos según los resultados.">Система работает и собирает данные. Оптимизируем вместе по результатам.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section fade-in" id="contact">
+  <h2 data-ru="Готовы запустить AI-систему?" data-en="Ready to launch your AI system?" data-es="¿Listo para lanzar tu sistema de IA?">Готовы запустить AI-систему?</h2>
+  <p data-ru="Напишите — за 30 минут разберём ваш бизнес и поймём, с чего начать." data-en="Write to me — in 30 minutes we'll analyze your business and define the starting point." data-es="Escríbeme — en 30 minutos analizamos tu negocio y definimos por dónde empezar.">Напишите — за 30 минут разберём ваш бизнес и поймём, с чего начать.</p>
+  <a href="https://t.me/yourusername" class="btn-primary" style="margin: 0 auto; display: inline-flex;">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.247l-2.04 9.608c-.152.678-.554.843-1.122.524l-3.1-2.285-1.497 1.44c-.166.166-.305.305-.625.305l.223-3.162 5.757-5.198c.25-.223-.054-.347-.388-.124L6.28 14.4l-3.065-.957c-.666-.208-.679-.666.14-.986l11.966-4.613c.555-.2 1.04.137.84.986l-.599-.583z"/></svg>
+    <span data-ru="Написать в Telegram" data-en="Message on Telegram" data-es="Escribir por Telegram">Написать в Telegram</span>
+  </a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span class="logo">AI<span style="color:var(--accent)">Flow</span></span>
+  <p data-ru="© 2026 AIFlow · AI-системы для бизнеса · Испания" data-en="© 2026 AIFlow · AI systems for business · Spain" data-es="© 2026 AIFlow · Sistemas de IA para negocios · España">© 2026 AIFlow · AI-системы для бизнеса · Испания</p>
+</footer>
+
+<script>
+  // LANGUAGE SWITCHER
+  let currentLang = 'ru';
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      if (btn.textContent.toLowerCase() === lang) btn.classList.add('active');
+    });
+    document.querySelectorAll('[data-' + lang + ']').forEach(el => {
+      el.innerHTML = el.getAttribute('data-' + lang);
+    });
+    document.documentElement.lang = lang;
+  }
+
+  // SCROLL ANIMATIONS
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
